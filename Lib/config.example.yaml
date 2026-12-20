@@ -1,0 +1,71 @@
+# Copy this file to Lib/config.yaml and fill in your own values.
+# Lib/config.yaml is ignored by git, so your real settings stay on your computer.
+# The GUI (StockUpdateGUI.py) rewrites Lib/config.yaml every time you click "Save Config".
+# Passwords are NOT stored here - see "Environment variables" in README.md.
+
+public:
+  base_dir: //FILE-SERVER/Exports/StockScripts     # folder for supplier files and outputs
+  shop: myshop                                     # used in output file names
+  smtp_server: smtp.example.com                    # for the summary email
+  smtp_port: 587
+  imap_server: imap.example.com                    # mailbox that receives the supplier stock emails
+  email_to:
+  - you@example.com                                # who receives the summary email
+  save_dir: //FILE-SERVER/Exports/StockScripts
+
+paths:
+  listings_file: C:/Users/you/Downloads/eBay-edit-price-quantity-template.csv   # eBay "Edit price & quantity" download
+  sys_parts_file: //FILE-SERVER/Exports/StockScripts/sys_parts.csv             # one column: "Part Number"
+  sys_file: //FILE-SERVER/Exports/stock.csv                                     # stock export: Group, Part Number, Free Stk
+  supplier_costs_file: //FILE-SERVER/Exports/supplier_costs.csv                 # supplier code per part: Suppl, Part&Des
+  alts_file: //FILE-SERVER/Exports/StockScripts/Alts.csv                        # one row per group of alternative part numbers
+  kits_file: //FILE-SERVER/Exports/StockScripts/kits.csv                        # Kits, Part number, Quantity
+  email_supplier_1_file: //FILE-SERVER/Exports/StockScripts/email_supplier_1.csv
+  email_supplier_2_file: //FILE-SERVER/Exports/StockScripts/email_supplier_2.csv
+  web_supplier_file: //FILE-SERVER/Exports/StockScripts/web_supplier.csv
+  ftp_supplier_file: //FILE-SERVER/Exports/StockScripts/ftp_supplier.csv
+
+# Suppliers are named by how their stock file arrives.
+suppliers:
+  email_supplier_1:                  # newest email attachment - columns: Item, Stock Level
+    subject: "Automated Inventory Update"
+    attachment: inventory.csv
+    part_prefix: "SUP1"              # added in front of the supplier's item code to match our part numbers
+  email_supplier_2:                  # newest email attachment - columns: Item number, Quantity Available
+    subject: "Stock File"
+    attachment: stock.csv
+    part_prefix: ""
+  web_supplier:                      # public CSV - columns: Stock No, Available (Y/N)
+    url: https://supplier.example.com/stock.csv
+    part_prefix: "SUP3"
+    in_stock_qty: 10                 # quantity counted when Available = Y
+  ftp_supplier:                      # FTPS file - columns: product_code, product_stocklevel
+    remote_file: /Products.csv
+
+downloads:            # which supplier stock files to download before the update
+  email_supplier_1: true
+  email_supplier_2: true
+  web_supplier: true
+  ftp_supplier: false
+
+outputs:
+  full: true
+  ebay: true
+  unmatched: true
+
+logic:
+  ignore_SO: true     # skip SO (special order) listings with no supplier stock and none of ours
+
+constants:
+  x_inside_skus:      # part numbers that contain an X that is NOT a quantity
+  - ABC10X100
+  slash_inside_skus:  # part numbers that contain a "/" that must not be split
+  - ABC-100/200
+  keep_zero_skus:     # parts always sent to eBay as 0, whatever the stock file says
+  - EXAMPLE-PART-1
+  new_skus: []        # new part numbers to add to sys_parts.csv on the next run
+  known_suppliers:    # supplier codes (from the supplier costs file) we can order from quickly
+  - SUP1
+  - SUP2
+  - SUP3
+  - SUP4

@@ -1,0 +1,26 @@
+# Real settings (paths, email, part lists) stay local - use Lib/config.example.yaml as the template
+Lib/config.yaml
+
+# Secrets
+.env
+*.env
+
+# Data files: stock exports, supplier files, eBay listings and outputs
+*.csv
+*.CSV
+*.xlsx
+*.xlsm
+*.txt
+!requirements.txt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
